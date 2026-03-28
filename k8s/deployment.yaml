@@ -1,0 +1,195 @@
+# ==========================================
+# 🍔 FRONTEND APP
+# ==========================================
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: frontend-app}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: frontend}}
+  template:
+    metadata: {labels: {app: frontend}}
+    spec:
+      containers:
+      - name: frontend
+        image: us-central1-docker.pkg.dev/gcp-level-2/mega-food-repo/frontend-app:v1
+        ports: [{containerPort: 3000}]
+        resources:
+          requests:
+            cpu: "100m"      
+            memory: "128Mi"  
+---
+apiVersion: v1
+kind: Service
+metadata: {name: frontend-svc}
+spec:
+  selector: {app: frontend}
+  ports: [{port: 80, targetPort: 3000}]
+---
+# ==========================================
+# 👤 USER APP
+# ==========================================
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: user-app}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: user}}
+  template:
+    metadata: {labels: {app: user}}
+    spec:
+      containers:
+      - name: user
+        image: us-central1-docker.pkg.dev/gcp-level-2/mega-food-repo/user-app:v1
+        ports: [{containerPort: 3000}]
+        resources:
+          requests:
+            cpu: "100m"      
+            memory: "128Mi"  
+---
+apiVersion: v1
+kind: Service
+metadata: {name: user-svc}
+spec:
+  selector: {app: user}
+  ports: [{port: 80, targetPort: 3000}]
+---
+# ==========================================
+# 🍽️ RESTAURANT APP
+# ==========================================
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: restaurant-app}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: restaurant}}
+  template:
+    metadata: {labels: {app: restaurant}}
+    spec:
+      containers:
+      - name: restaurant
+        image: us-central1-docker.pkg.dev/gcp-level-2/mega-food-repo/restaurant-app:v1
+        ports: [{containerPort: 3000}]
+        resources:
+          requests:
+            cpu: "100m"      
+            memory: "128Mi"  
+---
+apiVersion: v1
+kind: Service
+metadata: {name: restaurant-svc}
+spec:
+  selector: {app: restaurant}
+  ports: [{port: 80, targetPort: 3000}]
+---
+# ==========================================
+# 📦 ORDER APP
+# ==========================================
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: order-app}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: order}}
+  template:
+    metadata: {labels: {app: order}}
+    spec:
+      containers:
+      - name: order
+        image: us-central1-docker.pkg.dev/gcp-level-2/mega-food-repo/order-app:v1
+        ports: [{containerPort: 3000}]
+        resources:
+          requests:
+            cpu: "100m"     
+            memory: "128Mi"  
+---
+apiVersion: v1
+kind: Service
+metadata: {name: order-svc}
+spec:
+  selector: {app: order}
+  ports: [{port: 80, targetPort: 3000}]
+---
+# ==========================================
+# 💳 PAYMENT APP
+# ==========================================
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: payment-app}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: payment}}
+  template:
+    metadata: {labels: {app: payment}}
+    spec:
+      containers:
+      - name: payment
+        image: us-central1-docker.pkg.dev/gcp-level-2/mega-food-repo/payment-app:v1
+        ports: [{containerPort: 3000}]
+        resources:
+          requests:
+            cpu: "100m"      
+            memory: "128Mi"  
+---
+apiVersion: v1
+kind: Service
+metadata: {name: payment-svc}
+spec:
+  selector: {app: payment}
+  ports: [{port: 80, targetPort: 3000}]
+---
+# ==========================================
+# 🚚 DELIVERY APP
+# ==========================================
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: delivery-app}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: delivery}}
+  template:
+    metadata: {labels: {app: delivery}}
+    spec:
+      containers:
+      - name: delivery
+        image: us-central1-docker.pkg.dev/gcp-level-2/mega-food-repo/delivery-app:v1
+        ports: [{containerPort: 3000}]
+        resources:
+          requests:
+            cpu: "100m"      
+            memory: "128Mi"  
+---
+apiVersion: v1
+kind: Service
+metadata: {name: delivery-svc}
+spec:
+  selector: {app: delivery}
+  ports: [{port: 80, targetPort: 3000}]
+---
+# ==========================================
+# 🔔 NOTIFICATION APP
+# ==========================================
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: notification-app}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: notification}}
+  template:
+    metadata: {labels: {app: notification}}
+    spec:
+      containers:
+      - name: notification
+        image: us-central1-docker.pkg.dev/gcp-level-2/mega-food-repo/notification-app:v1
+        ports: [{containerPort: 3000}]
+        resources:
+          requests:
+            cpu: "100m"      
+            memory: "128Mi"  
+---
+apiVersion: v1
+kind: Service
+metadata: {name: notification-svc}
+spec:
+  selector: {app: notification}
+  ports: [{port: 80, targetPort: 3000}]
